@@ -1,0 +1,50 @@
+name: CI — Radiation Physics & Web App Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install numerical dependencies
+        run: python -m pip install --upgrade pip numpy scipy
+
+      - name: Run shielding physics unit test suite
+        run: python -m unittest discover -s tests -v
+
+      - name: Regenerate & validate SVG figures
+        run: |
+          python scripts/generate_figures.py
+          python -c "import glob, xml.etree.ElementTree as ET; files = sorted(glob.glob('assets/figures/*.svg')); assert len(files) >= 5; [ET.parse(f) for f in files]; print(f'Validated {len(files)} SVG figures')"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate docs web app & offline vendor assets
+        run: |
+          node --check docs/app.js
+          node --check docs/data.js
+          test -f docs/index.html
+          test -f docs/styles.css
+          test -f docs/.nojekyll
+          test -f docs/vendor/katex/katex.min.js
+          test -f docs/vendor/katex/katex.min.css
+          test -f docs/vendor/katex/auto-render.min.js
+          test -f docs/vendor/marked/marked.umd.js
+          test -f docs/assets/figures/01-nist-mass-attenuation.svg
+          test -f docs/assets/figures/03-cherenkov-cone-and-spectrum.svg
+          echo "All interactive web app & offline vendor checks passed!"

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>radiation-shielding-kit · Nuclear Shielding, Cherenkov &amp; Dosimetry</title>
+  <meta name="description" content="Multi-layer gamma and neutron radiation shielding solver (NIST XCOM, ANSI/ANS-6.4.3 Taylor/Broder/Kitazume, ICRP-74), Frank-Tamm Cherenkov electrodynamics, and seven-chapter nuclear radiation physics monograph." />
+  <link rel="stylesheet" href="vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="back-pill" href="https://zephyr-zzf27.github.io/" title="Back to Zefeng Zhang Academic Homepage">
+        <span aria-hidden="true">←</span>
+        <span data-i18n="nav.portfolio">Homepage</span>
+      </a>
+      <div class="brand">
+        <span class="brand-title">radiation-shielding-kit</span>
+        <span class="brand-sub" data-i18n="brand.sub">Radiation Shielding, Cherenkov &amp; Dosimetry</span>
+      </div>
+    </div>
+
+    <nav class="tab-nav" role="tablist" aria-label="Workspace modules">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="shield">
+        <span class="tab-num">01</span>
+        <span data-i18n="tab.shield">Shielding Solver</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="cherenkov">
+        <span class="tab-num">02</span>
+        <span data-i18n="tab.cherenkov">Cherenkov &amp; Frank–Tamm</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="reader">
+        <span class="tab-num">03</span>
+        <span data-i18n="tab.reader">Monograph Notes</span>
+      </button>
+    </nav>
+
+    <div class="topbar-right">
+      <button id="langToggle" class="icon-pill" title="Switch English / 中文">
+        <span id="langLabel">中文</span>
+      </button>
+      <button id="themeToggle" class="icon-pill" title="Toggle Light / Dark theme">
+        <span id="themeIcon" aria-hidden="true">☾</span>
+        <span id="themeLabel" data-i18n="theme.dark">Dark</span>
+      </button>
+      <a class="icon-pill github-pill" href="https://github.com/Zephyr-zzf27/radiation-shielding-kit" target="_blank" rel="noopener noreferrer">
+        GitHub ↗
+      </a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- ==================== TAB 1: MULTI-LAYER SHIELDING SOLVER ==================== -->
+    <section id="panel-shield" class="tab-panel active" role="tabpanel">
+      <div class="studio-grid">
+        <aside class="console-col">
+          <div class="card">
+            <div class="card-head">
+              <h2 data-i18n="shield.presetsTitle">Benchmark Presets</h2>
+              <span class="badge-mono">NIST XCOM · ICRP-74</span>
+            </div>
+            <div class="preset-row" id="shieldPresets">
+              <button class="preset-chip active" data-preset="co60_industrial" data-i18n="preset.co60">⁶⁰Co Radiography</button>
+              <button class="preset-chip" data-preset="cs137_cal" data-i18n="preset.cs137">¹³⁷Cs Calibration</button>
+              <button class="preset-chip" data-preset="n16_pwr" data-i18n="preset.n16">¹⁶N PWR 6.13 MeV</button>
+              <button class="preset-chip" data-preset="reactor_composite" data-i18n="preset.reactor">50 cm Reactor Shield</button>
+              <button class="preset-chip" data-preset="spent_fuel_cask" data-i18n="preset.cask">PWR Spent-Fuel Cask</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 data-i18n="shield.sourceTitle">Source &amp; Geometry</h2>
+              <span class="badge-mono" id="sourceLineTag">1.17 / 1.33 MeV</span>
+            </div>
+
+            <div class="field">
+              <label for="isotopeSelect" data-i18n="shield.isotope">Radionuclide / Photon Line</label>
+              <select id="isotopeSelect" class="select-input">
+                <option value="co60">⁶⁰Co — Cobalt-60 (1.173 &amp; 1.332 MeV)</option>
+                <option value="cs137">¹³⁷Cs — Cesium-137 (0.662 MeV)</option>
+                <option value="i131">¹³¹I — Iodine-131 (0.364 MeV)</option>
+                <option value="ir192">¹⁹²Ir — Iridium-192 (0.317 / 0.468 MeV)</option>
+                <option value="n16">¹⁶N — PWR Coolant Prompt γ (6.13 MeV)</option>
+                <option value="custom">Custom Monoenergetic γ (0.05 – 10.0 MeV)</option>
+              </select>
+            </div>
+
+            <div class="field hidden" id="customEnergyWrap">
+              <div class="field-row">
+                <label for="customEnergySlider" data-i18n="shield.customEnergy">Photon Energy E (MeV)</label>
+                <span class="val-mono" id="customEnergyVal">1.00 MeV</span>
+              </div>
+              <input id="customEnergySlider" type="range" min="0.05" max="10.0" step="0.05" value="1.00" />
+            </div>
+
+            <div class="field">
+              <div class="field-row">
+                <label for="activitySlider" data-i18n="shield.activity">Source Activity A (GBq)</label>
+                <span class="val-mono" id="activityVal">10.0 GBq</span>
+              </div>
+              <input id="activitySlider" type="range" min="-2" max="4" step="0.05" value="1" />
+            </div>
+
+            <div class="field">
+              <div class="field-row">
+                <label for="distanceSlider" data-i18n="shield.distance">Receptor Distance r (m)</label>
+                <span class="val-mono" id="distanceVal">1.50 m</span>
+              </div>
+              <input id="distanceSlider" type="range" min="0.2" max="15.0" step="0.1" value="1.5" />
+            </div>
+
+            <div class="field">
+              <label for="buildupMethod" data-i18n="shield.buildupMode">Transport / Buildup Model</label>
+              <select id="buildupMethod" class="select-input">
+                <option value="broder">Broad-Beam · Broder Multi-Layer Taylor Buildup</option>
+                <option value="kitazume">Broad-Beam · Kitazume High-Z Order Sensitive</option>
+                <option value="none">Narrow-Beam · Uncollided Beer–Lambert Only</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 data-i18n="shield.layersTitle">Slab Stack (max 5)</h2>
+              <button id="addLayerBtn" class="btn-sm" data-i18n="shield.addLayer">+ Add Layer</button>
+            </div>
+            <div id="layerList" class="layer-list"></div>
+            <div class="stack-summary">
+              <span><span data-i18n="shield.totalThick">Total Thickness</span>: <strong id="totalThickVal" class="mono">0.0 cm</strong></span>
+              <span><span data-i18n="shield.arealMass">Areal Mass</span>: <strong id="arealMassVal" class="mono">0 g/cm²</strong></span>
+            </div>
+          </div>
+        </aside>
+
+        <div class="viewport-col">
+          <div class="card canvas-card">
+            <div class="card-head">
+              <h2 data-i18n="shield.canvasTitle">Slab Cross-Section &amp; Attenuation Profile</h2>
+              <span id="alaraBadge" class="zone-tag zone-safe">Public (&le;0.5 &mu;Sv/h)</span>
+            </div>
+            <div class="canvas-shell shield-shell">
+              <canvas id="shieldCanvas"></canvas>
+            </div>
+            <div class="legend-strip">
+              <span class="leg-item"><i class="swatch swatch-ray"></i><span data-i18n="leg.uncollided">Incident / Uncollided γ</span></span>
+              <span class="leg-item"><i class="swatch swatch-co"></i><span data-i18n="leg.co">Compton Scatter</span></span>
+              <span class="leg-item"><i class="swatch swatch-pe"></i><span data-i18n="leg.pe">Photoelectric Stop</span></span>
+              <span class="leg-item"><i class="swatch swatch-pp"></i><span data-i18n="leg.pp">Pair Production (&gt;1.022 MeV)</span></span>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label" data-i18n="kpi.unshielded">Unshielded Dose Rate</span>
+              <span class="kpi-value mono" id="kpiUnshielded">—</span>
+              <span class="kpi-sub" data-i18n="kpi.unshieldedSub">ICRP-74 AP · 1/r²</span>
+            </div>
+            <div class="kpi-card accent-card">
+              <span class="kpi-label" data-i18n="kpi.shielded">Shielded Broad-Beam Dose</span>
+              <span class="kpi-value mono" id="kpiShielded">—</span>
+              <span class="kpi-sub" id="kpiShieldedSub">Uncollided: —</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label" data-i18n="kpi.transmission">Transmission I / I₀</span>
+              <span class="kpi-value mono" id="kpiTransmission">—</span>
+              <span class="kpi-sub" id="kpiAttenFactor">Attenuation: —×</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label" data-i18n="kpi.buildup">Effective Buildup B_eff</span>
+              <span class="kpi-value mono" id="kpiBuildup">—</span>
+              <span class="kpi-sub" id="kpiMfp">Optical depth: — mfp</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label" data-i18n="kpi.hvl">Primary Layer HVL / TVL</span>
+              <span class="kpi-value mono" id="kpiHvl">—</span>
+              <span class="kpi-sub" id="kpiTvl">TVL: — cm</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label" data-i18n="kpi.alara">ALARA Stay Time (20 mSv)</span>
+              <span class="kpi-value mono" id="kpiStayTime">—</span>
+              <span class="kpi-sub" id="kpiSafeDist">r (2.5 μSv/h): — m</span>
+            </div>
+          </div>
+
+          <div class="dual-strip">
+            <div class="card compact-card">
+              <div class="card-head">
+                <h3 data-i18n="shield.mechTitle">Photon Interaction Share</h3>
+                <span class="badge-mono" id="mechEnergyLabel">μ·x weighted</span>
+              </div>
+              <div class="mech-bar" role="img" aria-label="Interaction mechanism distribution">
+                <div id="barPe" class="mech-seg seg-pe" style="width: 15%"></div>
+                <div id="barCo" class="mech-seg seg-co" style="width: 80%"></div>
+                <div id="barPp" class="mech-seg seg-pp" style="width: 5%"></div>
+              </div>
+              <div class="mech-labels mono">
+                <span class="c-pe"><span data-i18n="mech.pe">Photoelectric</span>: <strong id="pctPe">0%</strong></span>
+                <span class="c-co"><span data-i18n="mech.co">Compton</span>: <strong id="pctCo">0%</strong></span>
+                <span class="c-pp"><span data-i18n="mech.pp">Pair</span>: <strong id="pctPp">0%</strong></span>
+              </div>
+            </div>
+
+            <div class="card compact-card">
+              <div class="card-head">
+                <h3 data-i18n="shield.neutronTitle">Fast &amp; Thermal Neutron Shielding</h3>
+                <span class="badge-mono" id="neutronTransBadge">T_fast: —</span>
+              </div>
+              <p id="neutronAdvisory" class="advisory-text">—</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CHERENKOV RADIATION & FRANK-TAMM LAB ==================== -->
+    <section id="panel-cherenkov" class="tab-panel" role="tabpanel">
+      <div class="studio-grid">
+        <aside class="console-col">
+          <div class="card">
+            <div class="card-head">
+              <h2 data-i18n="cher.mediumTitle">Dielectric Medium</h2>
+              <span class="badge-mono">FRANK–TAMM (1937)</span>
+            </div>
+            <div class="preset-row" id="dielectricPresets">
+              <button class="preset-chip active" data-dielectric="water">Light Water (n=1.333)</button>
+              <button class="preset-chip" data-dielectric="heavy_water">Heavy Water (n=1.328)</button>
+              <button class="preset-chip" data-dielectric="aerogel">Silica Aerogel (n=1.050)</button>
+              <button class="preset-chip" data-dielectric="flint_glass">Flint Glass (n=1.620)</button>
+            </div>
+
+            <div class="field" style="margin-top: 14px;">
+              <div class="field-row">
+                <label for="ekSlider" data-i18n="cher.ek">Electron Kinetic Energy E_k (MeV)</label>
+                <span class="val-mono" id="ekVal">1.50 MeV</span>
+              </div>
+              <input id="ekSlider" type="range" min="0.05" max="5.00" step="0.01" value="1.50" />
+              <div class="slider-markers mono">
+                <span>0.05 MeV</span>
+                <span id="ethMarkerLabel" class="c-terra">E_th = 0.262 MeV</span>
+                <span>5.00 MeV</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-row">
+                <label for="nSlider" data-i18n="cher.n">Refractive Index n</label>
+                <span class="val-mono" id="nVal">1.333</span>
+              </div>
+              <input id="nSlider" type="range" min="1.02" max="1.80" step="0.001" value="1.333" />
+            </div>
+
+            <div class="field-row" style="margin-top: 12px;">
+              <button id="cherPlayBtn" class="btn-sm" data-i18n="cher.pause">Pause Wavelets</button>
+              <button id="cherThresholdBtn" class="btn-sm btn-ghost" data-i18n="cher.jumpThresh">Step Across E_th</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 data-i18n="cher.telemetryTitle">Relativistic Kinematics</h2>
+              <span id="cherStatusBadge" class="zone-tag zone-safe">v &gt; c/n</span>
+            </div>
+            <div class="stat-table mono">
+              <div class="stat-row"><span data-i18n="cher.gamma">Lorentz Factor γ</span><strong id="cherGamma">—</strong></div>
+              <div class="stat-row"><span data-i18n="cher.beta">Particle Speed β = v/c</span><strong id="cherBeta">—</strong></div>
+              <div class="stat-row"><span data-i18n="cher.vp">Phase Speed c/n</span><strong id="cherVp">—</strong></div>
+              <div class="stat-row"><span data-i18n="cher.eth">Threshold Energy E_th</span><strong id="cherEth">—</strong></div>
+              <div class="stat-row"><span data-i18n="cher.angle">Mach Cone Angle θ_c</span><strong id="cherAngle" class="c-accent">—</strong></div>
+              <div class="stat-row"><span data-i18n="cher.yield">Visible Yield (380–700 nm)</span><strong id="cherYield" class="c-accent">—</strong></div>
+              <div class="stat-row"><span data-i18n="cher.energyLoss">Radiated Optical Energy</span><strong id="cherEnergy">—</strong></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3 data-i18n="cher.glowTitle">Optical Band Weighting</h3>
+              <span class="badge-mono">380–700 nm</span>
+            </div>
+            <div class="pool-swatch" id="poolSwatch">
+              <div class="pool-swatch-core" id="poolSwatchCore"></div>
+              <div class="pool-swatch-meta">
+                <strong id="poolSwatchTitle" data-i18n="cher.glowCaption">Short-Wavelength Blue Bias</strong>
+                <span id="poolSwatchDesc" class="mono">400 / 700 nm: 3.06× count · 5.36× power</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <div class="viewport-col">
+          <div class="card canvas-card">
+            <div class="card-head">
+              <h2 data-i18n="cher.coneCanvasTitle">Huygens Wavefront &amp; Cherenkov Mach Cone</h2>
+              <span class="badge-mono" id="coneFormulaTag">cos θ_c = 1 / (n·β)</span>
+            </div>
+            <div class="canvas-shell cherenkov-shell">
+              <canvas id="cherenkovConeCanvas"></canvas>
+            </div>
+          </div>
+
+          <div class="card canvas-card">
+            <div class="card-head">
+              <h2 data-i18n="cher.specCanvasTitle">Frank–Tamm Visible Spectrum: d²N/(dx dλ) ∝ 1/λ²</h2>
+              <span class="badge-mono" id="specHoverReadout">Hover wavelength →</span>
+            </div>
+            <div class="canvas-shell spectrum-shell">
+              <canvas id="frankTammCanvas"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 7-CHAPTER ILLUSTRATED MONOGRAPH READER ==================== -->
+    <section id="panel-reader" class="tab-panel" role="tabpanel">
+      <div class="reader-layout">
+        <aside class="reader-sidebar">
+          <div class="card sidebar-card">
+            <div class="card-head">
+              <h2 data-i18n="reader.tocTitle">7-Chapter Monograph</h2>
+              <span class="badge-mono">KaTeX · SVG</span>
+            </div>
+            <div class="search-box">
+              <input id="noteSearch" type="search" placeholder="Search equations, isotopes, buildup, casks..." data-i18n-placeholder="reader.searchPlaceholder" />
+            </div>
+            <ul id="chapterList" class="chapter-list"></ul>
+          </div>
+        </aside>
+
+        <article class="reader-main card">
+          <div class="reader-toolbar">
+            <span id="readerMetaBadge" class="badge-mono">CHAPTER 01</span>
+            <div class="reader-nav-btns">
+              <button id="prevChapterBtn" class="btn-sm btn-ghost" data-i18n="reader.prev">← Previous</button>
+              <button id="nextChapterBtn" class="btn-sm" data-i18n="reader.next">Next →</button>
+            </div>
+          </div>
+          <div id="markdownBody" class="markdown-body"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <strong>radiation-shielding-kit</strong> ·
+      <span data-i18n="footer.credit">Zefeng Zhang (Zephyr-zzf27), Nuclear Engineering &amp; Nuclear Technology, Harbin Engineering University</span>
+    </div>
+    <div class="footer-links mono">
+      <span>Knoll · Shultis &amp; Faw · NIST XCOM · ANSI/ANS-6.4.3 · ICRP-74 · GB 18871-2002</span>
+      <a href="https://zephyr-zzf27.github.io/">zephyr-zzf27.github.io</a>
+    </div>
+  </footer>
+
+  <script src="vendor/marked/marked.umd.js"></script>
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="vendor/katex/auto-render.min.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use radiation-shielding-kit in academic coursework, shielding analysis, or nuclear science communication, please cite it as below."
+title: "radiation-shielding-kit: Multi-Layer Gamma/Neutron Shielding, Frank-Tamm Cherenkov & ALARA Dosimetry Toolkit"
+type: software
+version: 1.0.0
+date-released: 2026-04-01
+license: MIT
+authors:
+  - family-names: Zhang
+    given-names: Zefeng
+    alias: Zephyr-zzf27
+    email: 3526575431@qq.com
+    affiliation: "College of Nuclear Science and Technology, Harbin Engineering University"
+repository-code: "https://github.com/Zephyr-zzf27/radiation-shielding-kit"
+url: "https://zephyr-zzf27.github.io/radiation-shielding-kit/"
+keywords:
+  - nuclear engineering
+  - radiation shielding
+  - NIST XCOM
+  - Taylor buildup factor
+  - Cherenkov radiation
+  - Frank-Tamm formula
+  - ALARA dosimetry
+  - ICRP-74
+  - reactor biological shielding
+  - spent fuel cask

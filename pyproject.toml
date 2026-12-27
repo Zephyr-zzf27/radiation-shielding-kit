@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "radiation-shielding-kit"
+version = "1.0.0"
+description = "Multi-Layer Gamma/Neutron Radiation Shielding, Frank-Tamm Cherenkov Radiation & ICRP-74 ALARA Dosimetry Toolkit"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Zefeng Zhang (Zephyr-zzf27)", email = "3526575431@qq.com" }
+]
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+]
+
+[project.urls]
+Homepage = "https://zephyr-zzf27.github.io/radiation-shielding-kit/"
+Repository = "https://github.com/Zephyr-zzf27/radiation-shielding-kit"
+
+[tool.setuptools.packages.find]
+include = ["shielding*"]

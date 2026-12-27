@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Logarithmic Ionizing Radiation Effective Dose Scale &amp; ICRP-103 / GB 18871 Limits">
+  <defs>
+    <style>
+      text { font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+      .serif { font-family: 'Newsreader', 'Source Serif 4', Georgia, 'Times New Roman', serif; }
+      .mono { font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace; }
+    </style>
+
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="539" rx="6" fill="#FFFFFF" stroke="#E2DFD7" stroke-width="1"/>
+  <text x="34" y="36" fill="#16181D" font-size="18" font-weight="700" class="serif">Logarithmic Ionizing Radiation Effective Dose Scale &amp; ICRP-103 / GB 18871 Limits</text>
+  <text x="34" y="56" fill="#4B5563" font-size="11.8">Seven orders of magnitude from natural background exposure (0.1 μSv) to occupational &amp; emergency limits</text>
+  <text x="930" y="35" fill="#123B5D" font-size="10.5" font-weight="600" text-anchor="end" class="mono">radiation-shielding-kit · HEU</text>
+  <line x1="34" y1="68" x2="930" y2="68" stroke="#E2DFD7" stroke-width="1"/>
+  <rect x="295" y="102" width="575" height="364" fill="#FFFFFF" stroke="#1F2937" stroke-width="1"/>
+  <line x1="318.71" y1="102" x2="318.71" y2="466" stroke="#ECE9E2" stroke-width="1"/>
+  <line x1="318.71" y1="466" x2="318.71" y2="471" stroke="#1F2937" stroke-width="1"/>
+  <text x="318.71" y="486" fill="#4B5563" font-size="10.2" text-anchor="middle" class="mono">0.1 μSv</text>
+  <line x1="397.46" y1="102" x2="397.46" y2="466" stroke="#ECE9E2" stroke-width="1"/>
+  <line x1="397.46" y1="466" x2="397.46" y2="471" stroke="#1F2937" stroke-width="1"/>
+  <text x="397.46" y="486" fill="#4B5563" font-size="10.2" text-anchor="middle" class="mono">1 μSv</text>
+  <line x1="476.22" y1="102" x2="476.22" y2="466" stroke="#ECE9E2" stroke-width="1"/>
+  <line x1="476.22" y1="466" x2="476.22" y2="471" stroke="#1F2937" stroke-width="1"/>
+  <text x="476.22" y="486" fill="#4B5563" font-size="10.2" text-anchor="middle" class="mono">10 μSv</text>
+  <line x1="554.98" y1="102" x2="554.98" y2="466" stroke="#ECE9E2" stroke-width="1"/>
+  <line x1="554.98" y1="466" x2="554.98" y2="471" stroke="#1F2937" stroke-width="1"/>
+  <text x="554.98" y="486" fill="#4B5563" font-size="10.2" text-anchor="middle" class="mono">0.1 mSv</text>
+  <line x1="633.73" y1="102" x2="633.73" y2="466" stroke="#ECE9E2" stroke-width="1"/>
+  <line x1="633.73" y1="466" x2="633.73" y2="471" stroke="#1F2937" stroke-width="1"/>
+  <text x="633.73" y="486" fill="#4B5563" font-size="10.2" text-anchor="middle" class="mono">1 mSv</text>
+  <line x1="712.49" y1="102" x2="712.49" y2="466" stroke="#ECE9E2" stroke-width="1"/>
+  <line x1="712.49" y1="466" x2="712.49" y2="471" stroke="#1F2937" stroke-width="1"/>
+  <text x="712.49" y="486" fill="#4B5563" font-size="10.2" text-anchor="middle" class="mono">10 mSv</text>
+  <line x1="791.24" y1="102" x2="791.24" y2="466" stroke="#ECE9E2" stroke-width="1"/>
+  <line x1="791.24" y1="466" x2="791.24" y2="471" stroke="#1F2937" stroke-width="1"/>
+  <text x="791.24" y="486" fill="#4B5563" font-size="10.2" text-anchor="middle" class="mono">100 mSv</text>
+  <line x1="870.00" y1="102" x2="870.00" y2="466" stroke="#ECE9E2" stroke-width="1"/>
+  <line x1="870.00" y1="466" x2="870.00" y2="471" stroke="#1F2937" stroke-width="1"/>
+  <text x="870.00" y="486" fill="#4B5563" font-size="10.2" text-anchor="middle" class="mono">1 Sv</text>
+  <line x1="633.73" y1="102" x2="633.73" y2="466" stroke="#123B5D" stroke-opacity="0.55" stroke-dasharray="4 3" stroke-width="1.2"/>
+  <text x="633.73" y="95" fill="#123B5D" font-size="9.8" font-weight="700" text-anchor="middle" class="mono">Public 1 mSv/yr</text>
+  <line x1="736.20" y1="102" x2="736.20" y2="466" stroke="#9A3412" stroke-opacity="0.55" stroke-dasharray="4 3" stroke-width="1.2"/>
+  <text x="736.20" y="95" fill="#9A3412" font-size="9.8" font-weight="700" text-anchor="middle" class="mono">Worker 20 mSv/yr</text>
+  <text x="283" y="124.2" fill="#16181D" font-size="11.2" text-anchor="end">Banana Equivalent Dose (⁴⁰K)</text>
+  <rect x="296" y="109.0" width="23.71" height="22.4" rx="2" fill="#1F6E5C" fill-opacity="0.86"/>
+  <text x="327.7" y="124.2" fill="#1F6E5C" font-size="10.6" font-weight="700" class="mono">0.1 μSv</text>
+  <text x="283" y="160.6" fill="#16181D" font-size="11.2" text-anchor="end">1-Hour High-Altitude Flight (Cosmic)</text>
+  <rect x="296" y="145.4" width="157.51" height="22.4" rx="2" fill="#1F6E5C" fill-opacity="0.86"/>
+  <text x="461.5" y="160.6" fill="#1F6E5C" font-size="10.6" font-weight="700" class="mono">5 μSv</text>
+  <text x="283" y="197.0" fill="#16181D" font-size="11.2" text-anchor="end">Dental Periapical X-Ray</text>
+  <rect x="296" y="181.8" width="181.22" height="22.4" rx="2" fill="#1F6E5C" fill-opacity="0.86"/>
+  <text x="485.2" y="197.0" fill="#1F6E5C" font-size="10.6" font-weight="700" class="mono">10 μSv</text>
+  <text x="283" y="233.4" fill="#16181D" font-size="11.2" text-anchor="end">Standard Chest Radiograph (PA)</text>
+  <rect x="296" y="218.2" width="259.98" height="22.4" rx="2" fill="#123B5D" fill-opacity="0.86"/>
+  <text x="564.0" y="233.4" fill="#123B5D" font-size="10.6" font-weight="700" class="mono">0.1 mSv</text>
+  <text x="283" y="269.8" fill="#16181D" font-size="11.2" text-anchor="end">ICRP-103 Public Annual Dose Limit</text>
+  <rect x="296" y="254.6" width="338.73" height="22.4" rx="2" fill="#123B5D" fill-opacity="0.86"/>
+  <text x="642.7" y="269.8" fill="#123B5D" font-size="10.6" font-weight="700" class="mono">1.0 mSv/yr</text>
+  <text x="283" y="306.2" fill="#16181D" font-size="11.2" text-anchor="end">Global Natural Background (Annual)</text>
+  <rect x="296" y="291.0" width="368.68" height="22.4" rx="2" fill="#123B5D" fill-opacity="0.86"/>
+  <text x="672.7" y="306.2" fill="#123B5D" font-size="10.6" font-weight="700" class="mono">2.4 mSv/yr</text>
+  <text x="283" y="342.6" fill="#16181D" font-size="11.2" text-anchor="end">Diagnostic Chest CT Scan</text>
+  <rect x="296" y="327.4" width="405.29" height="22.4" rx="2" fill="#9A3412" fill-opacity="0.86"/>
+  <text x="709.3" y="342.6" fill="#9A3412" font-size="10.6" font-weight="700" class="mono">7.0 mSv</text>
+  <text x="283" y="379.0" fill="#16181D" font-size="11.2" text-anchor="end">ICRP-103 / GB 18871 Occupational Limit</text>
+  <rect x="296" y="363.8" width="441.20" height="22.4" rx="2" fill="#9A3412" fill-opacity="0.86"/>
+  <text x="745.2" y="379.0" fill="#9A3412" font-size="10.6" font-weight="700" class="mono">20 mSv/yr</text>
+  <text x="283" y="415.4" fill="#16181D" font-size="11.2" text-anchor="end">Max Single-Year Occupational Cap</text>
+  <rect x="296" y="400.2" width="472.54" height="22.4" rx="2" fill="#9A3412" fill-opacity="0.86"/>
+  <text x="776.5" y="415.4" fill="#9A3412" font-size="10.6" font-weight="700" class="mono">50 mSv</text>
+  <text x="283" y="451.8" fill="#16181D" font-size="11.2" text-anchor="end">Emergency Life-Saving / Acute Threshold</text>
+  <rect x="296" y="436.6" width="551.29" height="22.4" rx="2" fill="#B91C1C" fill-opacity="0.86"/>
+  <text x="855.3" y="451.8" fill="#B91C1C" font-size="10.6" font-weight="700" class="mono">500 mSv</text>
+  <rect x="295" y="102" width="575" height="364" fill="none" stroke="#1F2937" stroke-width="1.1"/>
+  <text x="582.5" y="512" fill="#16181D" font-size="12.2" font-weight="600" text-anchor="middle">Effective Dose E (Logarithmic Scale: μSv → mSv → Sv)</text>
+</svg>
