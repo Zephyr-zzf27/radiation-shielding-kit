@@ -79,6 +79,19 @@
       "reader.prev": "← Previous",
       "reader.next": "Next →",
       "footer.credit": "Zefeng Zhang (Zephyr-zzf27), Nuclear Engineering & Nuclear Technology, Harbin Engineering University",
+      "iso.co60": "⁶⁰Co — Cobalt-60 (1.173 & 1.332 MeV)",
+      "iso.cs137": "¹³⁷Cs — Cesium-137 (0.662 MeV)",
+      "iso.i131": "¹³¹I — Iodine-131 (0.364 MeV)",
+      "iso.ir192": "¹⁹²Ir — Iridium-192 (0.317 / 0.468 MeV)",
+      "iso.n16": "¹⁶N — PWR Coolant Prompt γ (6.13 MeV)",
+      "iso.custom": "Custom Monoenergetic γ (0.05 – 10.0 MeV)",
+      "buildup.broder": "Broad-Beam · Broder Multi-Layer Taylor Buildup",
+      "buildup.kitazume": "Broad-Beam · Kitazume High-Z Order Sensitive",
+      "buildup.none": "Narrow-Beam · Uncollided Beer–Lambert Only",
+      "diel.water": "Light Water (n=1.333)",
+      "diel.heavy": "Heavy Water (n=1.328)",
+      "diel.aerogel": "Silica Aerogel (n=1.050)",
+      "diel.glass": "Flint Glass (n=1.620)",
     },
     zh: {
       "nav.portfolio": "学术主页",
@@ -145,6 +158,19 @@
       "reader.prev": "← 上一章",
       "reader.next": "下一章 →",
       "footer.credit": "张泽峰 (Zephyr-zzf27)，哈尔滨工程大学核工程与核技术专业",
+      "iso.co60": "⁶⁰Co — 钴-60 (1.173 & 1.332 MeV)",
+      "iso.cs137": "¹³⁷Cs — 铯-137 (0.662 MeV)",
+      "iso.i131": "¹³¹I — 碘-131 (0.364 MeV)",
+      "iso.ir192": "¹⁹²Ir — 铱-192 (0.317 / 0.468 MeV)",
+      "iso.n16": "¹⁶N — 压水堆冷却剂瞬发 γ (6.13 MeV)",
+      "iso.custom": "自定义单能 γ (0.05 – 10.0 MeV)",
+      "buildup.broder": "宽束 · Broder 多层 Taylor 积累因子",
+      "buildup.kitazume": "宽束 · Kitazume 高 Z 顺序敏感模型",
+      "buildup.none": "窄束 · 仅未碰撞比尔–朗伯衰减",
+      "diel.water": "轻水 H₂O (n=1.333)",
+      "diel.heavy": "重水 D₂O (n=1.328)",
+      "diel.aerogel": "二氧化硅气凝胶 (n=1.050)",
+      "diel.glass": "火石玻璃 (n=1.620)",
     },
   };
 
@@ -618,8 +644,9 @@
     },
   };
 
+  const _rskUrlLang = new URLSearchParams(window.location.search).get("lang");
   const state = {
-    lang: localStorage.getItem("rsk_lang") === "zh" ? "zh" : "en",
+    lang: (_rskUrlLang === "zh" || _rskUrlLang === "en") ? _rskUrlLang : (localStorage.getItem("rsk_lang") === "zh" ? "zh" : "en"),
     theme: localStorage.getItem("rsk_theme_v2") === "dark" ? "dark" : "light",
     activeTab: "shield",
     // Tab 1
@@ -1891,7 +1918,8 @@
     const ch = NOTES[state.activeChapterIdx];
     if (!ch) return;
     const body = document.getElementById("markdownBody");
-    body.innerHTML = renderMathSafeMarkdown(ch.markdown);
+    const mdSource = state.lang === "zh" && ch.markdownZh ? ch.markdownZh : (ch.markdownEn || ch.markdown);
+    body.innerHTML = renderMathSafeMarkdown(mdSource);
 
     if (typeof window.renderMathInElement === "function") {
       window.renderMathInElement(body, {
@@ -1904,7 +1932,7 @@
     }
 
     document.getElementById("readerMetaBadge").textContent =
-      `CHAPTER ${ch.num} · ${state.lang === "zh" ? ch.tag_zh : ch.tag_en}`;
+      state.lang === "zh" ? `第 ${ch.num} 章 · ${ch.tag_zh}` : `CHAPTER ${ch.num} · ${ch.tag_en}`;
     document.getElementById("prevChapterBtn").disabled = state.activeChapterIdx === 0;
     document.getElementById("nextChapterBtn").disabled = state.activeChapterIdx >= NOTES.length - 1;
   }

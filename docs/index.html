@@ -78,12 +78,12 @@
             <div class="field">
               <label for="isotopeSelect" data-i18n="shield.isotope">Radionuclide / Photon Line</label>
               <select id="isotopeSelect" class="select-input">
-                <option value="co60">⁶⁰Co — Cobalt-60 (1.173 &amp; 1.332 MeV)</option>
-                <option value="cs137">¹³⁷Cs — Cesium-137 (0.662 MeV)</option>
-                <option value="i131">¹³¹I — Iodine-131 (0.364 MeV)</option>
-                <option value="ir192">¹⁹²Ir — Iridium-192 (0.317 / 0.468 MeV)</option>
-                <option value="n16">¹⁶N — PWR Coolant Prompt γ (6.13 MeV)</option>
-                <option value="custom">Custom Monoenergetic γ (0.05 – 10.0 MeV)</option>
+                <option value="co60" data-i18n="iso.co60">⁶⁰Co — Cobalt-60 (1.173 &amp; 1.332 MeV)</option>
+                <option value="cs137" data-i18n="iso.cs137">¹³⁷Cs — Cesium-137 (0.662 MeV)</option>
+                <option value="i131" data-i18n="iso.i131">¹³¹I — Iodine-131 (0.364 MeV)</option>
+                <option value="ir192" data-i18n="iso.ir192">¹⁹²Ir — Iridium-192 (0.317 / 0.468 MeV)</option>
+                <option value="n16" data-i18n="iso.n16">¹⁶N — PWR Coolant Prompt γ (6.13 MeV)</option>
+                <option value="custom" data-i18n="iso.custom">Custom Monoenergetic γ (0.05 – 10.0 MeV)</option>
               </select>
             </div>
 
@@ -114,9 +114,9 @@
             <div class="field">
               <label for="buildupMethod" data-i18n="shield.buildupMode">Transport / Buildup Model</label>
               <select id="buildupMethod" class="select-input">
-                <option value="broder">Broad-Beam · Broder Multi-Layer Taylor Buildup</option>
-                <option value="kitazume">Broad-Beam · Kitazume High-Z Order Sensitive</option>
-                <option value="none">Narrow-Beam · Uncollided Beer–Lambert Only</option>
+                <option value="broder" data-i18n="buildup.broder">Broad-Beam · Broder Multi-Layer Taylor Buildup</option>
+                <option value="kitazume" data-i18n="buildup.kitazume">Broad-Beam · Kitazume High-Z Order Sensitive</option>
+                <option value="none" data-i18n="buildup.none">Narrow-Beam · Uncollided Beer–Lambert Only</option>
               </select>
             </div>
           </div>
@@ -224,10 +224,10 @@
               <span class="badge-mono">FRANK–TAMM (1937)</span>
             </div>
             <div class="preset-row" id="dielectricPresets">
-              <button class="preset-chip active" data-dielectric="water">Light Water (n=1.333)</button>
-              <button class="preset-chip" data-dielectric="heavy_water">Heavy Water (n=1.328)</button>
-              <button class="preset-chip" data-dielectric="aerogel">Silica Aerogel (n=1.050)</button>
-              <button class="preset-chip" data-dielectric="flint_glass">Flint Glass (n=1.620)</button>
+              <button class="preset-chip active" data-dielectric="water" data-i18n="diel.water">Light Water (n=1.333)</button>
+              <button class="preset-chip" data-dielectric="heavy_water" data-i18n="diel.heavy">Heavy Water (n=1.328)</button>
+              <button class="preset-chip" data-dielectric="aerogel" data-i18n="diel.aerogel">Silica Aerogel (n=1.050)</button>
+              <button class="preset-chip" data-dielectric="flint_glass" data-i18n="diel.glass">Flint Glass (n=1.620)</button>
             </div>
 
             <div class="field" style="margin-top: 14px;">
